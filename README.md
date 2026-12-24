@@ -1,4 +1,4 @@
-# ITU Pulse LMS — CS150 Lab 14 (Fall 2026)
+# ITU LMS PROJECT CS150
 
 A student-developed Learning Management System for the Information Technology University (ITU) community, built with HTML, CSS, JavaScript, Firebase Authentication, and Cloud Firestore.
 
@@ -23,8 +23,8 @@ itu-lms/
 ```
 
 ## 2-Person Group Split
-- **Person A:** GitHub repo & Firebase setup, `firebase-config.js`, `auth.js`, `login.html`, `css/styles.css`, and GitHub Pages deployment.
-- **Person B:** `courses.js`, `assignments.js`, `app.js`, 10-step testing with two test accounts, and submission screenshots.
+- **Muhammad Haris:** GitHub repo & Firebase setup, `firebase-config.js`, `auth.js`, `login.html`, `css/styles.css`, and GitHub Pages deployment.
+- **Hamid Awais:** `courses.js`, `assignments.js`, `app.js`, 10-step testing with two test accounts, and submission screenshots.
 
 ## Setup Instructions
 1. Go to [Firebase Console](https://console.firebase.google.com) and create a new project.
