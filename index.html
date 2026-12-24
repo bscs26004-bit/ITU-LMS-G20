@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITU Pulse LMS — Student Portal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button id="menu-toggle" class="icon-btn" aria-label="Toggle navigation">☰</button>
+      <span class="brand-title">ITU Pulse LMS</span>
+      <span class="badge-student">Student Project</span>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">ITU</div>
+        <div>
+          <h1>ITU Pulse</h1>
+          <p class="brand-sub">Learning Management</p>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="courses">Courses</button>
+        <button class="nav-btn" data-section="assignments">Assignments</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <p id="user-name" class="user-name">Loading...</p>
+          <p id="user-email" class="user-email"></p>
+        </div>
+        <button id="logout-btn" class="btn btn-outline btn-full">Log Out</button>
+        <p class="disclaimer">
+          Student-developed project for CS150 (ITU). Not an official ITU system.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div id="config-warning" class="alert alert-warning hidden">
+        Firebase is not configured yet. Add your Firebase project keys in
+        <code>js/firebase-config.js</code> to enable authentication and live data.
+      </div>
+
+      <!-- Dashboard Section -->
+      <section id="section-dashboard" class="page-section active">
+        <div class="page-header">
+          <div>
+            <h2>Dashboard</h2>
+            <p class="subtitle">Welcome to your ITU Fall 2026 academic overview.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Available Courses</span>
+            <strong id="stat-courses" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total Assignments</span>
+            <strong id="stat-assignments" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Completed</span>
+            <strong id="stat-completed" class="stat-value">0</strong>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Recent Courses</h3>
+              <button class="link-btn" data-nav="courses">View all →</button>
+            </div>
+            <div id="dashboard-courses" class="stack-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Upcoming Assignments</h3>
+              <button class="link-btn" data-nav="assignments">View all →</button>
+            </div>
+            <div id="dashboard-assignments" class="stack-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Courses Section -->
+      <section id="section-courses" class="page-section">
+        <div class="page-header">
+          <div>
+            <h2>Courses</h2>
+            <p class="subtitle">Browse ITU courses or add a new course.</p>
+          </div>
+          <button id="toggle-add-course" class="btn btn-primary">+ Add Course</button>
+        </div>
+
+        <form id="add-course-form" class="panel form-card hidden">
+          <h3>Add New Course</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="course-code">Course Code</label>
+              <input id="course-code" type="text" placeholder="e.g., CS150" required />
+            </div>
+            <div class="form-group">
+              <label for="course-name">Course Name</label>
+              <input id="course-name" type="text" placeholder="e.g., Applications of ICT & AI" required />
+            </div>
+            <div class="form-group">
+              <label for="course-instructor">Instructor Name</label>
+              <input id="course-instructor" type="text" placeholder="e.g., Sarfraz Raza" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="course-description">Description</label>
+            <textarea id="course-description" rows="3" placeholder="Brief course overview..." required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="cancel-add-course" class="btn btn-outline">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Course</button>
+          </div>
+        </form>
+
+        <div id="courses-list" class="cards-grid"></div>
+      </section>
+
+      <!-- Course Details Section -->
+      <section id="section-course-details" class="page-section">
+        <button id="back-to-courses" class="link-btn back-link">← Back to Courses</button>
+        <div id="course-details-header" class="panel"></div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Course Assignments</h3>
+          </div>
+          <div id="course-details-assignments" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- Assignments Section -->
+      <section id="section-assignments" class="page-section">
+        <div class="page-header">
+          <div>
+            <h2>Assignments</h2>
+            <p class="subtitle">Create assignments and track your completion status.</p>
+          </div>
+          <button id="toggle-add-assignment" class="btn btn-primary">+ New Assignment</button>
+        </div>
+
+        <form id="add-assignment-form" class="panel form-card hidden">
+          <h3>Create Assignment</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="assignment-course">Course</label>
+              <select id="assignment-course" required></select>
+            </div>
+            <div class="form-group">
+              <label for="assignment-title">Assignment Title</label>
+              <input id="assignment-title" type="text" placeholder="e.g., Lab 14: LMS Development" required />
+            </div>
+            <div class="form-group">
+              <label for="assignment-deadline">Deadline</label>
+              <input id="assignment-deadline" type="date" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="assignment-description">Description</label>
+            <textarea id="assignment-description" rows="3" placeholder="Assignment instructions..." required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="cancel-add-assignment" class="btn btn-outline">Cancel</button>
+            <button type="submit" class="btn btn-primary">Create Assignment</button>
+          </div>
+        </form>
+
+        <div id="assignments-list" class="stack-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

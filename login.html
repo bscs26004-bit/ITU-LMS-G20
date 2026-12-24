@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — ITU Pulse LMS</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-container">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark">ITU</div>
+        <h1>ITU Pulse LMS</h1>
+        <p class="subtitle">Student Learning Management System</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active" type="button">Log In</button>
+        <button id="tab-register" class="auth-tab" type="button">Register</button>
+      </div>
+
+      <div id="auth-error" class="alert alert-error hidden"></div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" placeholder="student@itu.edu.pk" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Log In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden">
+        <div class="form-group">
+          <label for="register-name">Full Name</label>
+          <input id="register-name" type="text" placeholder="e.g., Ayesha Khan" required />
+        </div>
+        <div class="form-group">
+          <label for="register-email">Email</label>
+          <input id="register-email" type="email" placeholder="student@itu.edu.pk" required />
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input id="register-password" type="password" minlength="6" placeholder="At least 6 characters" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+
+      <p class="disclaimer center">
+        Student-developed project for CS150 (Fall 2026). Not an official ITU system.
+      </p>
+    </div>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
