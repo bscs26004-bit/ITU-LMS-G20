@@ -1,4 +1,4 @@
-# ITU LMS PROJECT CS150
+# ITU Pulse LMS — CS150 Lab 14 (Fall 2026)
 
 A student-developed Learning Management System for the Information Technology University (ITU) community, built with HTML, CSS, JavaScript, Firebase Authentication, and Cloud Firestore.
 
@@ -10,39 +10,42 @@ A student-developed Learning Management System for the Information Technology Un
 itu-lms/
 ├── index.html             # Main app shell (Dashboard, Courses, Course Details, Assignments)
 ├── login.html             # Registration and login page
+├── itu.png                # ITU logo displayed in sidebar and login page
+├── schwarzwald.jpg        # Subtle misty Black Forest background image
 ├── css/
-│   └── styles.css         # Responsive layout and ITU-themed styling
+│   └── styles.css         # Responsive layout and coniferous green theme
 ├── js/
 │   ├── firebase-config.js # Firebase initialization & shared helpers
-│   ├── auth.js            # Person A: Registration, login, logout, auth guard
-│   ├── app.js             # Dashboard overview, navigation, event wiring
-│   ├── courses.js         # Person B: Course listing, creation, course details
-│   └── assignments.js     # Person B: Assignment creation & completion tracking
-├── firestore.rules        # Firestore security rules (paste into Firebase Console)
+│   ├── auth.js            # Registration, login, logout, auth guard & role check
+│   ├── app.js             # Dashboard overview, navigation, role-based UI wiring
+│   ├── courses.js         # Course listing, creation, course details
+│   └── assignments.js     # Assignment creation & completion tracking
+├── firestore.rules        # Secure admin/student Firestore rules
+├── GROUP_TASKS.md         # 3-person task split and submission checklist
+├── START_HERE.md          # Plain-English onboarding guide
+├── AI_USAGE_SUMMARY.md    # Brief summary of how AI was used
 └── README.md
 ```
 
-## 2-Person Group Split
-- **Muhammad Haris:** GitHub repo & Firebase setup, `firebase-config.js`, `auth.js`, `login.html`, `css/styles.css`, and GitHub Pages deployment.
-- **Hamid Awais:** `courses.js`, `assignments.js`, `app.js`, 10-step testing with two test accounts, and submission screenshots.
+## 3-Person Group Split
+- **Muhammad Haris:** Firebase setup, Auth + Admin/Student roles (`js/auth.js`, `firestore.rules`), Dashboard (`js/app.js`), Firestore & 2-account testing, GitHub Pages deploy, Login/Dashboard screenshots, and AI Usage Summary.
+- **Hamid Awais:** Courses & Course Details (`js/courses.js`), Assignments (`js/assignments.js`), refresh persistence checks, Courses/Assignments screenshots, and GitHub commits.
+- **Muhammad Omer:** Gamification & bonus features (`js/gamification.js` — XP/points, progress bar, badges) and gamification screenshot.
 
 ## Setup Instructions
-1. Go to [Firebase Console](https://console.firebase.google.com) and create a new project.
+1. In [Firebase Console](https://console.firebase.google.com), create a project (`ligma-lms`).
 2. Enable **Authentication → Email/Password**.
-3. Create a **Cloud Firestore** database and paste the rules from `firestore.rules` into **Firestore → Rules**.
-4. Register a **Web App** in Firebase Project Settings and paste your config object into `js/firebase-config.js`.
-5. Run locally using a static server (e.g. VS Code Live Server or `python -m http.server 8000`) — ES modules require `http://` rather than `file://`.
-
-## Suggested Git Commit Milestones (Min 5 Required)
-1. `Initial project structure and responsive UI shell`
-2. `Add Firebase configuration and Firestore security rules`
-3. `Implement user registration, login, and logout`
-4. `Implement course management and course details view`
-5. `Implement assignment creation and completion tracking`
-6. `Complete Task 4 testing and responsive polish`
+3. Create a **Cloud Firestore** database and paste [firestore.rules](firestore.rules) into **Firestore → Rules**, then click **Publish**.
+4. Register a **Web App** and paste your config into `js/firebase-config.js` (already configured).
+5. **Admin Role:** All new signups default to `role: "student"`. To promote an admin, open **Firestore → Data → `users` → `{uid}`** and set `role` (string) to `admin`.
+6. Run locally using VS Code **Live Server** or:
+   ```powershell
+   python -m http.server 8000
+   ```
+   then open `http://localhost:8000/login.html`.
 
 ## GitHub Pages Deployment
-1. Push your `main` branch to GitHub.
+1. Push your latest `main` branch to GitHub.
 2. Open **Repository → Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch** → `main` → `/ (root)` and click **Save**.
-4. Test login, courses, assignments, and refresh persistence on the live URL.
+3. Select **Deploy from a branch** → `main` → `/ (root)` and click **Save**.
+4. Verify login, courses, assignments, and refresh persistence on the live URL.
