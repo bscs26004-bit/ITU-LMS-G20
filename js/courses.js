@@ -1,10 +1,13 @@
 import {
   addDoc,
   collection,
+  deleteDoc,
+  doc,
   getDocs,
   orderBy,
   query,
-  serverTimestamp
+  serverTimestamp,
+  updateDoc
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { db, escapeHtml, isFirebaseConfigured } from "./firebase-config.js";
 
@@ -29,9 +32,30 @@ export async function createCourse({ code, name, instructor, description, create
   });
 }
 
-export function renderCourseList(container, courses, onOpenCourse) {
+export async function updateCourse(courseId, { code, name, instructor, description }) {
+  if (!isFirebaseConfigured || !db) {
+    throw new Error("Firebase is not configured.");
+  }
+  return updateDoc(doc(db, "courses", courseId), {
+    code,
+    name,
+    instructor,
+    description
+  });
+}
+
+export async function deleteCourse(courseId) {
+  if (!isFirebaseConfigured || !db) {
+    throw new Error("Firebase is not configured.");
+  }
+  return deleteDoc(doc(db, "courses", courseId));
+}
+
+export function renderCourseList(container, courses, onOpenCourse, isAdmin = false, onEditCourse = null, onDeleteCourse = null) {
   if (!courses.length) {
-    container.innerHTML = `<p class="subtitle">No courses yet. Click "+ Add Course" to create one.</p>`;
+    container.innerHTML = isAdmin
+      ? `<p class="subtitle">No courses yet. Click "+ Add Course" to create one.</p>`
+      : `<p class="subtitle">No courses available yet.</p>`;
     return;
   }
 
@@ -43,9 +67,17 @@ export function renderCourseList(container, courses, onOpenCourse) {
         <h3>${escapeHtml(course.name)}</h3>
         <p class="course-meta">Instructor: ${escapeHtml(course.instructor)}</p>
         <p>${escapeHtml(course.description)}</p>
-        <button class="btn btn-outline open-course-btn" data-id="${escapeHtml(course.id)}">
-          View Course Details
-        </button>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;">
+          <button class="btn btn-outline open-course-btn" data-id="${escapeHtml(course.id)}">
+            View Course Details
+          </button>
+          ${
+            isAdmin
+              ? `<button class="btn btn-outline edit-course-btn" data-id="${escapeHtml(course.id)}">Edit</button>
+                 <button class="btn btn-outline delete-course-btn" data-id="${escapeHtml(course.id)}" style="color:#b91c1c;border-color:#fecaca;">Delete</button>`
+              : ""
+          }
+        </div>
       </article>
     `
     )
@@ -53,6 +85,12 @@ export function renderCourseList(container, courses, onOpenCourse) {
 
   container.querySelectorAll(".open-course-btn").forEach((btn) => {
     btn.addEventListener("click", () => onOpenCourse(btn.dataset.id));
+  });
+  container.querySelectorAll(".edit-course-btn").forEach((btn) => {
+    btn.addEventListener("click", () => onEditCourse?.(btn.dataset.id));
+  });
+  container.querySelectorAll(".delete-course-btn").forEach((btn) => {
+    btn.addEventListener("click", () => onDeleteCourse?.(btn.dataset.id));
   });
 }
 

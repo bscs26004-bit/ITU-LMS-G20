@@ -8,9 +8,11 @@ import {
 } from "./assignments.js";
 import {
   createCourse,
+  deleteCourse,
   fetchCourses,
   renderCourseDetails,
-  renderCourseList
+  renderCourseList,
+  updateCourse
 } from "./courses.js";
 import { escapeHtml, isFirebaseConfigured } from "./firebase-config.js";
 
@@ -20,7 +22,8 @@ const state = {
   courses: [],
   assignments: [],
   completedIds: new Set(),
-  selectedCourseId: null
+  selectedCourseId: null,
+  editingCourseId: null
 };
 
 function applyRoleUI() {
@@ -64,12 +67,19 @@ document.getElementById("back-to-courses")?.addEventListener("click", () => show
 
 // Course form toggle
 const addCourseForm = document.getElementById("add-course-form");
+function resetCourseForm() {
+  state.editingCourseId = null;
+  addCourseForm.reset();
+  addCourseForm.querySelector("h3").textContent = "Add New Course";
+  addCourseForm.querySelector("button[type='submit']").textContent = "Save Course";
+  addCourseForm.classList.add("hidden");
+}
+
 document.getElementById("toggle-add-course")?.addEventListener("click", () => {
+  if (state.editingCourseId) resetCourseForm();
   addCourseForm.classList.toggle("hidden");
 });
-document.getElementById("cancel-add-course")?.addEventListener("click", () => {
-  addCourseForm.classList.add("hidden");
-});
+document.getElementById("cancel-add-course")?.addEventListener("click", resetCourseForm);
 
 // Assignment form toggle
 const addAssignmentForm = document.getElementById("add-assignment-form");
@@ -174,29 +184,68 @@ async function handleToggleComplete(assignmentId) {
   }
 }
 
+function handleEditCourse(courseId) {
+  const course = state.courses.find((c) => c.id === courseId);
+  if (!course) return;
+  state.editingCourseId = courseId;
+  document.getElementById("course-code").value = course.code || "";
+  document.getElementById("course-name").value = course.name || "";
+  document.getElementById("course-instructor").value = course.instructor || "";
+  document.getElementById("course-description").value = course.description || "";
+  addCourseForm.querySelector("h3").textContent = "Edit Course";
+  addCourseForm.querySelector("button[type='submit']").textContent = "Update Course";
+  addCourseForm.classList.remove("hidden");
+  addCourseForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+async function handleDeleteCourse(courseId) {
+  const course = state.courses.find((c) => c.id === courseId);
+  if (!course) return;
+  if (!confirm(`Delete "${course.code} — ${course.name}"?`)) return;
+  await deleteCourse(courseId);
+  if (state.editingCourseId === courseId) resetCourseForm();
+  await refreshData();
+}
+
 function renderAll() {
+  const isAdmin = state.role === "admin";
   renderDashboard();
   populateCourseDropdown();
-  renderCourseList(document.getElementById("courses-list"), state.courses, openCourseDetails);
+  renderCourseList(
+    document.getElementById("courses-list"),
+    state.courses,
+    openCourseDetails,
+    isAdmin,
+    handleEditCourse,
+    handleDeleteCourse
+  );
   renderAssignmentsList(
     document.getElementById("assignments-list"),
     state.assignments,
     state.completedIds,
-    handleToggleComplete
+    handleToggleComplete,
+    isAdmin
   );
 }
 
 addCourseForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
-  await createCourse({
+  const payload = {
     code: document.getElementById("course-code").value.trim(),
     name: document.getElementById("course-name").value.trim(),
     instructor: document.getElementById("course-instructor").value.trim(),
-    description: document.getElementById("course-description").value.trim(),
-    createdBy: state.user?.uid || "anonymous"
-  });
-  addCourseForm.reset();
-  addCourseForm.classList.add("hidden");
+    description: document.getElementById("course-description").value.trim()
+  };
+
+  if (state.editingCourseId) {
+    await updateCourse(state.editingCourseId, payload);
+  } else {
+    await createCourse({
+      ...payload,
+      createdBy: state.user?.uid || "anonymous"
+    });
+  }
+  resetCourseForm();
   await refreshData();
 });
 

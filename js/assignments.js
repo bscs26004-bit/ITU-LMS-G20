@@ -49,9 +49,11 @@ export async function toggleAssignmentCompletion(uid, assignmentId, isCurrentlyC
   }
 }
 
-export function renderAssignmentsList(container, assignments, completedIds, onToggleComplete) {
+export function renderAssignmentsList(container, assignments, completedIds, onToggleComplete, isAdmin = false) {
   if (!assignments.length) {
-    container.innerHTML = `<p class="subtitle">No assignments yet. Click "+ New Assignment" to create one.</p>`;
+    container.innerHTML = isAdmin
+      ? `<p class="subtitle">No assignments yet. Click "+ New Assignment" to create one.</p>`
+      : `<p class="subtitle">No assignments posted yet.</p>`;
     return;
   }
 
