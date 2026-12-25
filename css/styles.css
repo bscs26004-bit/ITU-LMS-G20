@@ -1,12 +1,12 @@
 :root {
-  --bg: #f4f6f9;
+  --bg: #f3f6f4;
   --surface: #ffffff;
-  --navy: #14284b;
-  --navy-dark: #0e1d38;
+  --navy: #1b4332;
+  --navy-dark: #133124;
   --gold: #d99b26;
   --text: #1f2937;
-  --muted: #6b7280;
-  --border: #e5e7eb;
+  --muted: #5c6b64;
+  --border: #dce3de;
   --success: #15803d;
   --success-bg: #dcfce7;
   --danger: #b91c1c;
@@ -70,6 +70,23 @@ body {
   display: grid;
   place-items: center;
   font-size: 0.95rem;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 4px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-logo-lg {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 0.75rem;
+  display: block;
 }
 
 .sidebar-brand h1 {
@@ -235,7 +252,7 @@ body {
 
 .course-code {
   display: inline-block;
-  background: #eef2ff;
+  background: #e6f0eb;
   color: var(--navy);
   font-weight: 700;
   font-size: 0.78rem;
